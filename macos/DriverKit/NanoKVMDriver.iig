@@ -1,0 +1,45 @@
+#ifndef NanoKVMDriver_h
+#define NanoKVMDriver_h
+
+#include <Availability.h>
+#include <DriverKit/IOService.iig>
+#include <DriverKit/IOUserClient.iig>
+#include <USBDriverKit/IOUSBHostInterface.iig>
+#include <USBDriverKit/IOUSBHostPipe.iig>
+
+class NanoKVMDriver: public IOService
+{
+public:
+    virtual bool init() override;
+    virtual kern_return_t Start(IOService * provider) override;
+    virtual kern_return_t Stop(IOService * provider) override;
+    virtual void free() override;
+
+    // USB async read completion — chained for continuous bulk streaming
+    virtual void ReadComplete(
+        OSAction * action TARGET,
+        IOReturn status,
+        uint32_t actualByteCount,
+        uint64_t completionTimestamp
+    ) TYPE(IOUSBHostPipe::CompleteAsyncIO);
+
+    // Bundled bulk-read completion — AsyncIOBundled batches transfers
+    // to cut per-read messaging overhead (Opus-43).
+    virtual void BundledReadComplete(
+        OSAction * action TARGET,
+        uint32_t ioCompletionIndex,
+        uint32_t ioCompletionCount,
+        const uint32_t actualByteCountArray[kIOUSBHostPipeBundlingMax],
+        int actualByteCountArrayCount,
+        const kern_return_t statusArray[kIOUSBHostPipeBundlingMax],
+        int statusArrayCount
+    ) TYPE(IOUSBHostPipe::CompleteAsyncIOBundled);
+
+    // Vends NanoKVMUserClient connections (IOServiceOpen from the app).
+    // The interface is claimed lazily on first connect, never at load.
+    virtual kern_return_t NewUserClient(
+        uint32_t type,
+        IOUserClient ** userClient) override;
+};
+
+#endif /* NanoKVMDriver_h */

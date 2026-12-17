@@ -1,0 +1,53 @@
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# NanoKVM for Mac — local scratch and build artifacts (never publish)
+tmp/
+macos/build/
+DerivedData/
+DerivedDataXcode/
+xcuserdata/
+*.xcuserstate
+macos/NanoKVM.xcodeproj/project.xcworkspace/
+macos/NanoKVM copy*.app/
+macos/Sources/*.air
+macos/Sources/*.metallib
+CLAUDE.md
+
+# NanoKVM for Mac — untracked local artifacts (kept on disk, never publish)
+*.app/
+build/
+.claude/
+*.docx
+tracings-*
+screenshots/
+desktop/
+browser/
+Dockerfile
+docker-compose.yml
+nginx.conf
+macos/prototype/
+macos/NanoKVM-old.swift
+macos/NanoKVM-monolith.swift
+macos/test-*.sh
+macos/diagnose-uvcassistant.sh
+macos/build.command
+macos/dev-install.sh
+macos/com.nanokvm.helper.plist
+macos/IOSURFACE_RESEARCH.md
+macos/cpu-optimization-prompt.md
+macos/nanokvm-driverkit-guide.md
+macos/nanokvm-smappservice-guide.md
+macos/project.yml
+macos/Sources/*.o
+macos/Sources/HelperMain.swift
+macos/Sources/USBDaemon.swift
+macos/Sources/USBVideoStream.swift
+macos/Sources/IPCClient.swift
